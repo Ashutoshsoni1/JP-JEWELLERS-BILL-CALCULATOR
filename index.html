@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+ <head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>JP Jewellers - Billing</title>
+  <link rel="stylesheet" href="styles.css" />
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+ </head>
+ <body>
+  <header class="site-header">
+   <div class="header-inner">
+    <img src="logo.png" class="logo" alt="JP Logo" />
+    <div class="header-text">
+     <div class="shop-name">JP Jewellers</div>
+     <div class="shop-address">Shahpur, Betul (M.P.)</div>
+     <div class="shop-contact">📞 7987465676, 9425384168</div>
+    </div>
+   </div>
+  </header>
+
+  <main class="main">
+   <section class="card">
+    <h2 class="card-title">Billing Calculator</h2>
+
+    <div class="grid">
+     <label
+      >Metal Type
+      <select id="metal">
+       <option>Gold</option>
+       <option>Silver</option>
+      </select>
+     </label>
+
+     <label
+      >Weight (grams)
+      <input id="weight" type="number" step="0.01" placeholder="e.g. 10.5" />
+     </label>
+
+     <label
+      >Rate per gram (₹)
+      <input id="rate" type="number" step="0.01" placeholder="e.g. 6200" />
+     </label>
+
+     <label
+      >Making Charges (%)
+      <input id="making" type="number" step="0.01" placeholder="e.g. 5" />
+     </label>
+
+     <label
+      >GST (%)
+      <input id="gst" type="number" step="0.01" value="3" />
+     </label>
+    </div>
+
+    <div class="actions">
+     <button id="calcBtn" class="btn btn-gold">Calculate</button>
+     <button id="pdfBtn" class="btn btn-outline">Download PDF</button>
+     <button id="printBtn" class="btn btn-outline">Print</button>
+    </div>
+
+    <section id="invoice" class="invoice">
+     <div class="invoice-header">
+      <div class="inv-left">
+       <img src="assets/logo.png" class="inv-logo" alt="logo" />
+      </div>
+      <div class="inv-right">
+       <div class="inv-shop">JP Jewellers</div>
+       <div>Shahpur, Betul (M.P.)</div>
+       <div>📞 7987465676, 9425384168</div>
+       <div id="inv-date"></div>
+      </div>
+     </div>
+
+     <div class="inv-body">
+      <div class="inv-row">
+       <div>Metal:</div>
+       <div id="inv-metal">-</div>
+      </div>
+      <div class="inv-row">
+       <div>Weight (g):</div>
+       <div id="inv-weight">-</div>
+      </div>
+      <div class="inv-row">
+       <div>Rate (₹/g):</div>
+       <div id="inv-rate">-</div>
+      </div>
+     </div>
+
+     <div class="inv-breakup">
+      <div class="break-row">
+       <div>Metal Value</div>
+       <div id="metalValue">₹0.00</div>
+      </div>
+      <div class="break-row">
+       <div>Making Charges</div>
+       <div id="makingValue">₹0.00</div>
+      </div>
+      <div class="break-row">
+       <div>Subtotal</div>
+       <div id="subTotal">₹0.00</div>
+      </div>
+      <div class="break-row">
+       <div>GST (<span id="gstPerc">0</span>%)</div>
+       <div id="gstValue">₹0.00</div>
+      </div>
+      <div class="break-row total">
+       <div>Total Amount</div>
+       <div id="total">₹0.00</div>
+      </div>
+     </div>
+    </section>
+   </section>
+  </main>
+
+  <footer class="site-footer">
+   <div>JP Jewellers — Simple billing tool</div>
+  </footer>
+
+  <script src="script.js"></script>
+ </body>
+</html>

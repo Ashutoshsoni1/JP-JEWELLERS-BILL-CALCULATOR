@@ -1,0 +1,29 @@
+*{box-sizing:border-box}
+body{margin:0;font-family:Inter, 'Segoe UI', Roboto, Arial, sans-serif;background:#f7f5f0;color:#111}
+.site-header{background:linear-gradient(90deg,#fffaf0,#fff7e6);border-bottom:1px solid #efe6d0;padding:18px 12px;position:sticky;top:0;z-index:10}
+.header-inner{max-width:980px;margin:0 auto;display:flex;align-items:center;gap:16px}
+.logo{width:76px;height:76px;object-fit:contain;border-radius:8px}
+.header-text{line-height:1}
+.shop-name{font-size:20px;font-weight:800;color:#b8860b}
+.shop-address,.shop-contact{font-weight:600;color:#444}
+.main{max-width:980px;margin:22px auto;padding:0 16px}
+.card{background:#fff;border-radius:12px;padding:20px;box-shadow:0 10px 30px rgba(0,0,0,0.06);border:1px solid #f0e6d2}
+.card-title{margin:0 0 12px 0;font-size:18px;font-weight:800;color:#6b4a05}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px;margin-bottom:12px}
+label{display:block;font-weight:700;font-size:14px;color:#333}
+input,select{width:100%;padding:10px;border-radius:8px;border:1px solid #e6dcc4;font-size:15px;background:#fff}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:14px}
+.btn{padding:10px 14px;border-radius:10px;border:0;font-weight:800;cursor:pointer}
+.btn-gold{background:linear-gradient(135deg,#d4af37,#b8860b);color:#fff;box-shadow:0 6px 18px rgba(180,130,20,0.18)}
+.btn-outline{background:#fff;border:2px solid #d4af37;color:#6b4a05}
+.invoice{margin-top:8px;border-top:1px dashed #efe6d2;padding-top:14px}
+.invoice-header{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.inv-logo{width:64px;height:64px;object-fit:contain}
+.inv-shop{font-weight:800;color:#b8860b;font-size:16px}
+.inv-body{margin-top:10px;display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.inv-row{display:flex;justify-content:space-between;align-items:center;padding:6px 0;font-weight:700}
+.inv-breakup{margin-top:12px;border-top:1px solid #f3ead0;padding-top:10px}
+.break-row{display:flex;justify-content:space-between;align-items:center;padding:8px 0;border-bottom:1px dashed #f3ead0;font-weight:700}
+.break-row.total{font-size:18px}
+.site-footer{text-align:center;padding:18px 8px;color:#777;font-weight:600}
+@media(max-width:520px){.header-inner{flex-direction:column;align-items:flex-start}.inv-body{grid-template-columns:1fr}}
